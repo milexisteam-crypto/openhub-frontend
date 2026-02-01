@@ -17,13 +17,13 @@ document.querySelector(".scrskip").addEventListener("click", () => {
 
     if (localStorage.getItem("theme") == "light") {
             document.querySelector(".switch").classList.toggle("turn")
-    document.querySelector("body").classList.toggle("dark")
+    const theme = document.querySelector("body").classList.toggle("dark") ? "dark" : "light"
     document.querySelector(".scrskip").classList.toggle("dark")
     localStorage.setItem("theme", theme)
     }
 if(window.matchMedia("(prefers-color-scheme: light)").matches) {
                 document.querySelector(".switch").classList.toggle("turn")
-    document.querySelector("body").classList.toggle("dark")
+    const theme = document.querySelector("body").classList.toggle("dark") ? "dark" : "light"
     document.querySelector(".scrskip").classList.toggle("dark")
     localStorage.setItem("theme", theme)
 }
@@ -45,22 +45,57 @@ else {
     document.querySelector(".screrr").classList.add("hide")
 }
 });
-function detectBrokenImage(img, onFail, vals = () => {return true}) {
-  // 1. Obraz już załadowany
-  if (img.complete) {
-    if (img.naturalWidth === 0) {
-     if (!vals()) onFail()
+
+
+
+// render
+const appslist = [
+    {
+        name: "Example",
+        description: "Example app for testing",
+        icon: null
     }
-    return;
-  }
-
-  // 2. Obraz dopiero się ładuje
-  img.addEventListener("error", () => {if (!vals()) onFail()});
-  img.addEventListener("abort", () => {if (!vals()) onFail()});
+]
+const createDefaultIcon = () => {
+const base = document.createElement("div")
+const div = document.createElement("div")
+base.classList.add("icon")
+base.classList.add("default")
+const header = document.createElement("h1")
+header.innerText = "No icon"
+base.appendChild(div)
+base.appendChild(div)
+base.appendChild(div)
+base.appendChild(div)
+base.appendChild(header)
+return base
 }
-document.querySelectorAll(".app").forEach((item) => {
-    const icon = item.querySelector("img");
-    detectBrokenImage(icon, () => {icon.src = "default.png"
+const createTitle = (title) => {
 
-    }, () => { return icon.classList.contains("test")})
-});
+    const titleElement = document.createElement("h1")
+    titleElement.innerText = title
+    titleElement.classList.add("title")
+    const base = document.createElement("div")
+    base.appendChild(titleElement)
+    base.classList.add("titlebox")
+    return base
+}
+const createDescription = (description) => {
+
+    const descriptionElement = document.createElement("p")
+    descriptionElement.innerText = description
+    descriptionElement.classList.add("description")
+    const base = document.createElement("div")
+    base.appendChild(descriptionElement)
+    base.classList.add("descriptionbox")
+    return base
+}
+
+appslist.forEach(app => {
+    const base = document.createElement("div")
+    base.appendChild(createDefaultIcon())
+    base.appendChild(createDescription(app.description))
+    base.appendChild(createTitle(app.name))
+    base.classList.add("app")
+    document.querySelector(".apps").appendChild(base)
+})

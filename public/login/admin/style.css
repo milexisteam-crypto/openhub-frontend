@@ -53,7 +53,7 @@ button:active {
     background: rgba(0, 0, 0, 0.021);
 }
 input {
-    width: 15rem;
+    width: 80%;
     height: 1.5rem;
     border: 1px solid black;
     border-radius: 15px;
@@ -62,7 +62,7 @@ input {
 }
 label {
     position: absolute;
-    right: 1rem;
+    right: 40%;
 }   
 div {
     position: relative;
