@@ -34,7 +34,7 @@ box-shadow: 8px 8px 24px 0px rgba(66, 68, 90, 1);
 }
 
 .search-input{
-    width: 40vw;
+    width: 100%;
     color: #333333;
     outline: none;
     border: none;
@@ -70,9 +70,7 @@ box-shadow: 8px 8px 24px 0px rgba(66, 68, 90, 1);
 
 }
 
-.hide{
-    display: none !important;
-}
+
 .topbar-ul{
     padding: 8px 8px;
 
@@ -287,7 +285,7 @@ section {
 }
 @media (max-width: 630px) {
     .screrr {
-        display: flex;
+        display: flex !important;
         align-items: center;
         justify-content: center;
         width: 100vw;
@@ -321,4 +319,7 @@ section {
 }
 .switch {
     cursor: pointer;
+}
+.hide{
+    display: none !important;
 }

@@ -34,3 +34,23 @@ if(window.matchMedia("(prefers-color-scheme: light)").matches) {
 document.querySelector(".browse").addEventListener("click", () => {
     window.location.href = "browse"
 })
+document.querySelector(".search-input").addEventListener("change", () => {
+  window.location.href = `browse/?search=${document.querySelector(".search-input").value}`
+});
+document.querySelector(".search-button").addEventListener("click", () => {
+    window.location.href = `browse/?search=${document.querySelector(".search-input").value}`
+})
+if (window.matchMedia("(max-width: 630px)").matches) {
+  document.querySelector(".screrr").classList.toggle("hide")
+}
+else {
+    document.querySelector(".screrr").classList.add("hide")
+}
+window.addEventListener("resize", () => {
+if (window.matchMedia("(max-width: 630px)").matches) {
+  document.querySelector(".screrr").classList.toggle("hide")
+}
+else {
+    document.querySelector(".screrr").classList.add("hide")
+}
+});
