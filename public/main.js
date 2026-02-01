@@ -31,3 +31,6 @@ if(window.matchMedia("(prefers-color-scheme: light)").matches) {
     document.querySelector(".scrskip").classList.toggle("dark")
     localStorage.setItem("theme", theme)
 }
+document.querySelector(".browse").addEventListener("click", () => {
+    window.location.href = "browse"
+})

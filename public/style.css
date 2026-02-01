@@ -319,3 +319,6 @@ section {
         color: rgb(255, 255, 255);
     }
 }
+.switch {
+    cursor: pointer;
+}
