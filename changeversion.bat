@@ -1,1 +1,0 @@
-node changeversion.js
